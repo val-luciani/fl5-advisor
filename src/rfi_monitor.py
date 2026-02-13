@@ -94,7 +94,7 @@ def parse_time_to_dt(base_date: date, val) -> Optional[datetime]:
 
 def get_rows(place_id: int, arrivals: bool) -> List[RfiRow]:
     html = http_get_text(monitor_url(place_id, arrivals))
-    tables = pd.read_html(html)
+    tables = pd.read_html(html, flavor="bs4")
     if not tables:
         return []
 
